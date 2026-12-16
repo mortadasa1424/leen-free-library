@@ -18,6 +18,9 @@ details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 .rv-row{scrollbar-width:thin;scrollbar-color:#C9D1E0 transparent}
 .m-only{display:none}
+.trans-arrow{animation:lib-bob 1.8s ease-in-out infinite}
+@keyframes lib-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){.trans-arrow{animation:none}}
 @media (max-width: 640px){
 section{padding:40px 16px!important}
 section.hero{padding:18px 16px 32px!important}
@@ -52,9 +55,14 @@ section h2{font-size:25px!important;line-height:1.4!important}
 section h2[style*="max-width: 820px"]{font-size:20px!important;line-height:1.55!important}
 section h2[style*="max-width: 820px"] span{display:block}
 .nw{white-space:normal!important}
-.lib-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%}
-.lib-tabs button{justify-content:center;padding:10px 6px!important;font-size:13.5px!important;gap:6px!important}
 .lib-panel{padding:16px 10px 16px!important;border-radius:18px!important}
+.lib-flow .lib-panel{padding:18px 12px 16px!important}
+.step-head{margin-bottom:16px!important;gap:6px!important}
+.step-chip{font-size:12px!important;padding:3px 10px!important}
+.step-q{font-size:20px!important}
+.step-a{font-size:14px!important;line-height:1.7!important}
+.trans-pill span:first-child{font-size:13px!important}
+.lib-trans>span{height:18px!important}
 .lib-panel>p{font-size:14.5px!important;line-height:1.75!important}
 .lib-panel ol>li{gap:8px!important}
 .lib-panel ol>li>div:first-child{width:26px!important}
@@ -65,7 +73,10 @@ section h2[style*="max-width: 820px"] span{display:block}
 .lib-panel article h3{font-size:15.5px!important}
 .lib-panel article p{font-size:13.5px!important;line-height:1.65!important}
 .lib-panel article>div:last-child{flex:1 1 100%!important;justify-content:flex-start!important;gap:8px!important}
-.lib-panel article>div:last-child a:first-child{padding:9px 18px!important;font-size:14px!important}
+.lib-panel article>div:last-child a:not([href^="https://wa.me"]){padding:9px 18px!important;font-size:14px!important}
+.lib-panel article>div.share-only{flex:0 0 auto!important;align-self:center}
+.step-cta{margin-top:16px!important}
+.step-cta a{padding:12px 30px!important;font-size:15px!important}
 .lib-panel article>div:last-child a:last-child{width:38px!important;height:38px!important}
 [data-rv-wrap]{padding:0 0 50px!important}
 [data-rv-wrap]>button{top:auto!important;bottom:0!important;transform:none!important;width:38px!important;height:38px!important}
@@ -97,6 +108,7 @@ svg[focusable="false"][style*="position: absolute"]{display:none!important}
 footer a{display:inline-flex!important;align-items:center;min-height:40px;padding:0 4px}
 }
 </style>
+<style>.rv-hide{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.rv-hide.rv-in{opacity:1;transform:none}</style>
 </head>
 <body>
 <div dir="rtl" lang="ar" style="font-family: Tajawal, 'Segoe UI', Tahoma, sans-serif; color: #1F1D2B; background: #FAFAFA; width: 100%">
@@ -145,18 +157,11 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <section id="library" style="position: relative; overflow: hidden; isolation: isolate; padding: 72px 20px 40px">
 <svg aria-hidden="true" focusable="false" viewBox="0 0 616 512" style="position: absolute; z-index: -1; pointer-events: none; height: auto; left: -60px; top: 240px; width: 280px"><polygon points="158,0 463,146 615,70 615,217 463,286 158,146" fill="#E9ECF4"></polygon><polygon points="0,217 311,364 463,287 463,433 311,510 0,364" fill="#EFF1F7"></polygon></svg><svg aria-hidden="true" focusable="false" viewBox="0 0 616 512" style="position: absolute; z-index: -1; pointer-events: none; height: auto; right: -50px; top: 880px; width: 240px; transform: scaleX(-1)"><polygon points="158,0 463,146 615,70 615,217 463,286 158,146" fill="#E9ECF4"></polygon><polygon points="0,217 311,364 463,287 463,433 311,510 0,364" fill="#EFF1F7"></polygon></svg>
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px">
-<h2 style="margin: 0; font-size: 35px; font-weight: 800; color: var(--coral, #fd5f6d); text-align: center">اختر القسم وابدأ</h2>
+<h2 style="margin: 0; font-size: 35px; font-weight: 800; color: var(--coral, #fd5f6d); text-align: center">رحلتك في 4 خطوات</h2>
 
-<div class="lib-tabs" role="group" aria-label="أقسام المكتبة" style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px">
-<button type="button" data-tab="plan" aria-pressed="true" style="border: 0; cursor: pointer; font-family: inherit; border-radius: 12px; padding: 12px 18px; font-size: 15.5px; font-weight: 700; background: #301C7B; color: #FFFFFF; display: flex; align-items: center; gap: 8px">التخطيط<span data-count style="background: rgba(255,255,255,0.22); border-radius: 9999px; min-width: 22px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; text-align: center">2</span></button>
-<button type="button" data-tab="banks" aria-pressed="false" style="border: 0; cursor: pointer; font-family: inherit; border-radius: 12px; padding: 12px 18px; font-size: 15.5px; font-weight: 700; background: transparent; color: #1F1D2B; display: flex; align-items: center; gap: 8px">القوانين والتجميعات<span data-count style="background: #EEF1F8; border-radius: 9999px; min-width: 22px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; text-align: center">3</span></button>
-<button type="button" data-tab="booklets" aria-pressed="false" style="border: 0; cursor: pointer; font-family: inherit; border-radius: 12px; padding: 12px 18px; font-size: 15.5px; font-weight: 700; background: transparent; color: #1F1D2B; display: flex; align-items: center; gap: 8px">نماذج الكتيبات<span data-count style="background: #EEF1F8; border-radius: 9999px; min-width: 22px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; text-align: center">2</span></button>
-<button type="button" data-tab="app" aria-pressed="false" style="border: 0; cursor: pointer; font-family: inherit; border-radius: 12px; padding: 12px 18px; font-size: 15.5px; font-weight: 700; background: transparent; color: #1F1D2B; display: flex; align-items: center; gap: 8px">التطبيق والمجتمع<span data-count style="background: #EEF1F8; border-radius: 9999px; min-width: 22px; padding: 1px 7px; font-size: 12.5px; font-weight: 700; text-align: center">2</span></button>
-</div>
-<div class="lib-panel" style="width: 100%; max-width: 820px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 32px 28px 34px; margin-top: 8px">
-<div data-panel="plan">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #1F1D2B">اعرف اختبارك، ورتّب مذاكرتك على موعده.</p>
+<div class="lib-flow" style="width: 100%; max-width: 820px; display: flex; flex-direction: column; align-items: stretch; margin-top: 8px">
+<div class="lib-panel lib-step" data-reveal style="width: 100%; background: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 28px 28px 30px">
+<div class="step-head" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 22px"><span class="step-chip" style="background: #EEF1F8; color: #301C7B; font-weight: 800; font-size: 13px; border-radius: 9999px; padding: 4px 12px">الخطوة 1 من 4</span><h3 class="step-q" style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4; color: #1F1D2B">من وين أبدأ؟</h3><p class="step-a" style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #55596A">اعرف اختبارك، ورتّب مذاكرتك على موعده.</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
@@ -170,8 +175,7 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">هيكل الاختبار ومتطلباته، ونصائح عملية للتحضير قبل ما تبدأ المذاكرة.</p>
 
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1%20%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20GAT%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
@@ -188,22 +192,21 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">جداول مرنة توزّع لك المذاكرة على حسب وقتك وموعد اختبارك.</p>
 
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D8%AE%D8%B7%D8%A9%20%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20GAT%202026%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 </ol>
+<div class="step-cta" style="display: flex; justify-content: center; margin-top: 22px"><a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 13px 34px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(48,28,123,0.18)">ابدأ الآن ←</a></div>
 </div>
-</div>
-<div data-panel="banks" hidden>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #1F1D2B">ملخص لأهم القوانين، وتجميعات محلولة للقسمين الكمي واللفظي، عشان تذاكر وتراجع أخطاءك بنفسك.</p>
+<div class="lib-trans" data-reveal style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0"><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#D9DEEC, #00C3E1)"></span><div class="trans-pill" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #DCE3EE; border-radius: 9999px; padding: 6px; padding-inline-start: 16px; padding-inline-end: 8px; box-shadow: 0 4px 14px rgba(48,28,123,0.08)"><span style="font-size: 14.5px; font-weight: 700; color: #301C7B">خطتك جاهزة؟ الحين وقت المذاكرة</span><span class="trans-arrow" style="width: 28px; height: 28px; flex: none; border-radius: 9999px; background: linear-gradient(135deg, #00C3E1, #301C7B); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#00C3E1, #D9DEEC)"></span></div>
+<div class="lib-panel lib-step" data-reveal style="width: 100%; background: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 28px 28px 30px">
+<div class="step-head" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 22px"><span class="step-chip" style="background: #EEF1F8; color: #301C7B; font-weight: 800; font-size: 13px; border-radius: 9999px; padding: 4px 12px">الخطوة 2 من 4</span><h3 class="step-q" style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4; color: #1F1D2B">وش أذاكر؟</h3><p class="step-a" style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #55596A">ملخص لأهم القوانين، وتجميعات محلولة للكمي واللفظي تراجع فيها أخطاءك بنفسك.</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">1</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">3</span>
 <span style="flex: 1; width: 2px; background: #D9DEEC; margin-top: 6px"></span>
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 16px">
@@ -212,15 +215,14 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1F1D2B">ملخص قوانين GAT 2026</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">أهم المفاهيم والقوانين الرياضية للقسم الكمي في ملف واحد.</p>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D9%85%D9%84%D8%AE%D8%B5%20%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86%20GAT%202026%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">2</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">4</span>
 <span style="flex: 1; width: 2px; background: #D9DEEC; margin-top: 6px"></span>
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 16px">
@@ -229,15 +231,14 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1F1D2B">تجميعات الكمي (Quantitative)</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">بنك أسئلة كمي محلول من تجميعات لين.</p>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D8%AA%D8%AC%D9%85%D9%8A%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%83%D9%85%D9%8A%20%28Quantitative%29%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">3</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">5</span>
 
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 0">
@@ -246,22 +247,21 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1F1D2B">تجميعات اللفظي (Verbal)</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">بنك أسئلة لفظي محلول من تجميعات لين.</p>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D8%AA%D8%AC%D9%85%D9%8A%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%84%D9%81%D8%B8%D9%8A%20%28Verbal%29%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 </ol>
+<div class="step-cta" style="display: flex; justify-content: center; margin-top: 22px"><a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 13px 34px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(48,28,123,0.18)">ابدأ الآن ←</a></div>
 </div>
-</div>
-<div data-panel="booklets" hidden>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #1F1D2B">عيّنات من كتيبات لين في GAT و GAT المتقدم، تعطيك فكرة واضحة عن مستوى الأسئلة وطريقة الشرح.</p>
+<div class="lib-trans" data-reveal style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0"><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#D9DEEC, #00C3E1)"></span><div class="trans-pill" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #DCE3EE; border-radius: 9999px; padding: 6px; padding-inline-start: 16px; padding-inline-end: 8px; box-shadow: 0 4px 14px rgba(48,28,123,0.08)"><span style="font-size: 14.5px; font-weight: 700; color: #301C7B">ذاكرت القوانين؟ جرّب نماذج الكتيبات</span><span class="trans-arrow" style="width: 28px; height: 28px; flex: none; border-radius: 9999px; background: linear-gradient(135deg, #00C3E1, #301C7B); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#00C3E1, #D9DEEC)"></span></div>
+<div class="lib-panel lib-step" data-reveal style="width: 100%; background: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 28px 28px 30px">
+<div class="step-head" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 22px"><span class="step-chip" style="background: #EEF1F8; color: #301C7B; font-weight: 800; font-size: 13px; border-radius: 9999px; padding: 4px 12px">الخطوة 3 من 4</span><h3 class="step-q" style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4; color: #1F1D2B">كيف شكل الشرح والأسئلة في دورات لين؟</h3><p class="step-a" style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #55596A">نماذج من كتيبات GAT و GAT المتقدم تعطيك فكرة واضحة عن مستوى الأسئلة وطريقة الشرح.</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">1</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">6</span>
 <span style="flex: 1; width: 2px; background: #D9DEEC; margin-top: 6px"></span>
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 16px">
@@ -270,15 +270,14 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1F1D2B">نموذج من كتيب GAT</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">أسئلة مختارة من القسمين الكمي واللفظي من كتيب لين.</p>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%86%20%D9%83%D8%AA%D9%8A%D8%A8%20GAT%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">2</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">7</span>
 
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 0">
@@ -287,21 +286,21 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1F1D2B">نموذج من كتيب GAT المتقدم</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.7; color: #55596A">عيّنة من أسئلة المستوى المتقدم <span class="nw" style="white-space: nowrap">(ما بعد التأسيس/أكثر صعوبة).</span></p>
 </div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 11px 20px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap">ابدأ الآن ←</a>
+<div class="share-only" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a href="https://wa.me/?text=%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D9%86%20%D9%83%D8%AA%D9%8A%D8%A8%20GAT%20%D8%A7%D9%84%D9%85%D8%AA%D9%82%D8%AF%D9%85%20-%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%84%D9%8A%D9%86%3A%20https%3A//leen.sa/products/gat-qudrat-36068" aria-label="شارك عبر واتساب" style="width: 44px; height: 44px; flex: none; border-radius: 9999px; border: 1.5px solid #301C7B; color: #301C7B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a>
 </div>
 </article>
 </li>
 </ol>
+<div class="step-cta" style="display: flex; justify-content: center; margin-top: 22px"><a href="https://leen.sa/products/gat-qudrat-36068" style="background: #301C7B; color: #FFFFFF; border-radius: 9999px; padding: 13px 34px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(48,28,123,0.18)">ابدأ الآن ←</a></div>
 </div>
-</div>
-<div data-panel="app" hidden>
-<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="lib-trans" data-reveal style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0"><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#D9DEEC, #00C3E1)"></span><div class="trans-pill" style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #DCE3EE; border-radius: 9999px; padding: 6px; padding-inline-start: 16px; padding-inline-end: 8px; box-shadow: 0 4px 14px rgba(48,28,123,0.08)"><span style="font-size: 14.5px; font-weight: 700; color: #301C7B">آخر خطوة: تدرّب وخلّك مع الطلاب</span><span class="trans-arrow" style="width: 28px; height: 28px; flex: none; border-radius: 9999px; background: linear-gradient(135deg, #00C3E1, #301C7B); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div><span aria-hidden="true" style="width: 2px; height: 26px; background: linear-gradient(#00C3E1, #D9DEEC)"></span></div>
+<div class="lib-panel lib-step" data-reveal style="width: 100%; background: #FFFFFF; border-radius: 24px; box-shadow: 0 2px 16px rgba(18,23,23,0.07); padding: 28px 28px 30px">
+<div class="step-head" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 22px"><span class="step-chip" style="background: #EEF1F8; color: #301C7B; font-weight: 800; font-size: 13px; border-radius: 9999px; padding: 4px 12px">الخطوة 4 من 4</span><h3 class="step-q" style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.4; color: #1F1D2B">كيف أتدرّب وما أذاكر لحالي؟</h3><p class="step-a" style="margin: 0; font-size: 15.5px; line-height: 1.8; color: #55596A">اختبارات تجريبية في تطبيق GAT، وقروب تسأل فيه وتشارك مع الطلاب.</p></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">1</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">8</span>
 <span style="flex: 1; width: 2px; background: #D9DEEC; margin-top: 6px"></span>
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 16px">
@@ -319,7 +318,7 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 </li>
 <li style="display: flex; gap: 16px">
 <div style="flex: none; width: 40px; display: flex; flex-direction: column; align-items: center">
-<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">2</span>
+<span style="width: 40px; height: 40px; flex: none; border-radius: 9999px; background: #301C7B; color: #FFFFFF; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">9</span>
 
 </div>
 <article style="flex: 1; min-width: 0; background: #F1F8FB; border-radius: 20px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 0">
@@ -337,9 +336,6 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
 </li>
 </ol>
 </div>
-</div>
-
-
 </div>
 
 </div>
@@ -483,6 +479,14 @@ footer a{display:inline-flex!important;align-items:center;min-height:40px;paddin
     });
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab')); }); });
+  // gentle reveal of the library steps on scroll
+  if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var rv = document.querySelectorAll('[data-reveal]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    rv.forEach(function (e) { if (e.getBoundingClientRect().top > window.innerHeight) { e.classList.add('rv-hide'); io.observe(e); } });
+  }
   // review carousels: each arrow scrolls its own row in the direction it points
   document.querySelectorAll('[data-scroll]').forEach(function (b) {
     b.addEventListener('click', function () {
